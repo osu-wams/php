@@ -70,7 +70,7 @@ RUN set -eux; \
     apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; \
     rm -rf /var/lib/apt/lists/*
 COPY conf.d/opcache-recommended-production.ini /usr/local/etc/php/conf.d/opcache-recommended.ini
-COPY conf.d/docker-php.ini /usr/local/etc/php/conf.d/docker-php.ini
+COPY conf.d/docker-php-production.ini /usr/local/etc/php/conf.d/docker-php.ini
 RUN sed -i "s/\/var\/www\/html/\/var\/www\/html\/docroot/" /etc/apache2/sites-available/000-default.conf; \
     chown www-data:www-data /var/www;
 COPY --from=docker.io/library/composer /usr/bin/composer /usr/bin/composer
@@ -97,6 +97,7 @@ RUN set -eux; \
     docker-php-ext-enable xdebug; \
     apt-get clean;
 COPY conf.d/opcache-recommended-development.ini /usr/local/etc/php/conf.d/opcache-recommended.ini
+COPY conf.d/docker-php-development.ini /usr/local/etc/php/conf.d/docker-php.ini
 COPY conf.d/xdebug.ini /usr/local/etc/php/conf.d/xdebug.ini
 ADD --chmod=+rx https://github.com/mailhog/mhsendmail/releases/download/v0.2.0/mhsendmail_linux_amd64 /usr/local/bin/mhsendmail
 USER www-data
